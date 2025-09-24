@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ShopLite — Mini E-commerce by Alexa</title>
+    <link href="styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <h1>ShopLite - By Alexa</h1>
+      <input id="search" aria-label="Cerca prodotti" placeholder="Cerca..." />
+      <div id="cart-badge" aria-live="polite">🛒 <span id="count">0</span></div>
+    </header>
+
+    <main>
+      <section id="filters" aria-label="Filtri prodotti">
+        <select id="category">
+          <option value="all">Tutte le categorie</option>
+          <option value="accessori">Accessori PC</option>
+          <option value="audio">Audio</option>
+          <option value="casa">Elettrodomestici</option>
+          <option value="fotografia">Fotocamere</option>
+          <option value="laptop">Laptop</option>
+          <option value="periferiche">Periferiche PC</option>
+          <option value="smartphone">SmartPhone</option>
+          <option value="tablet">Tablet</option>
+          <option value="tv">TV</option>
+          <option value="wearable">Accessori Wearable</option>
+        </select>
+        <select id="sort">
+          <option value="">Ordina...</option>
+          <option value="price-asc">Prezzo ↑</option>
+          <option value="price-desc">Prezzo ↓</option>
+          <option value="rating">Rating</option>
+        </select>
+      </section>
+
+      <section id="products" aria-live="polite"></section>
+    </main>
+
+    <!-- Modal prodotto -->
+    <div
+      id="product-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="modal-content" role="document" tabindex="-1">
+        <button class="close" aria-label="Chiudi">×</button>
+        <div class="gallery"></div>
+        <h2 id="modal-title"></h2>
+        <h3>Specifiche: </h3>
+        <p id="modal-desc"></p>
+        <p class="price"></p>
+        <button id="add-to-cart">Aggiungi al carrello</button>
+      </div>
+    </div>
+
+    <!-- Pannello carrello -->
+    <div id="cart-panel">
+      <div id="cart-header">
+        <h2>🛒 Il tuo carrello</h2>
+        <button id="close-cart" class="close-btn">❌</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="total"></div>
+      <h3>Checkout</h3>
+      <button id="clear-cart">🗑️ Svuota carrello</button>
+      <form id="checkout-form">
+        <input name="name" placeholder="Nome completo" required />
+        <div class="error" id="err-name"></div>
+        <input name="email" placeholder="Email" required />
+        <div class="error" id="err-email"></div>
+        <input name="address" placeholder="Indirizzo" required />
+        <div class="error" id="err-address"></div>
+        <button type="submit">Conferma ordine</button>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
